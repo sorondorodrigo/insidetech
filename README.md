@@ -1,8 +1,9 @@
 # Insidetech SAS — Landing
 
-Sitio institucional de Insidetech SAS (insidetechsas.com).
-HTML estático de un solo archivo (`index.html`), sin dependencias.
+Sitio institucional (insidetechsas.com). HTML estático, sin build.
 
-## Deploy
-Vercel: importar este repo → framework preset **Other** → deploy.
-No requiere build.
+- `index.html`: contenido
+- `estilos.css`: paleta y diseño
+- `js/pagina.js`: animaciones (GSAP + ScrollTrigger + Lenis, incluidas en `js/`)
+- `js/palabra.js`: trazo de "INSIDETECH" que se recorta sobre las pantallas
+- `img/`: panel de SoyTienda con datos de ejemplo, y portadas públicas de Mirá Que Lindo, AuxiKIT, Vero Olivari y Mona Beauty

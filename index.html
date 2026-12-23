@@ -3,365 +3,193 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Insidetech SAS — empresa de software uruguaya. Diseñamos, desarrollamos y operamos productos digitales de punta a punta. Producto insignia: SoyTienda.">
+<meta name="description" content="Insidetech SAS, empresa uruguaya de software. Desarrollo a medida, plataformas SaaS y aplicaciones nativas para iPhone y Android.">
 <meta property="og:title" content="Insidetech SAS — Empresa de software">
-<meta property="og:description" content="Construimos el software que los negocios usan todos los días.">
+<meta property="og:description" content="Construimos el software que las empresas usan todos los días.">
 <meta property="og:type" content="website">
+<meta name="theme-color" content="#07090F">
 <title>Insidetech SAS — Empresa de software</title>
-<style>
-  :root {
-    --paper: #ECEDE7;
-    --paper-2: #F7F8F3;
-    --ink: #121815;
-    --muted: #626A65;
-    --line: #D3D6CD;
-    --line-strong: #BCC0B5;
-    --pine: #1C3A31;
-    --pine-2: #24483D;
-    --ochre: #B96F26;
-    --ochre-soft: rgba(185, 111, 38, 0.10);
-    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, Roboto, sans-serif;
-    --mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
-    --maxw: 1120px;
-  }
-
-  * { box-sizing: border-box; }
-
-  body, .page { margin: 0; }
-
-  .page {
-    background: var(--paper);
-    color: var(--ink);
-    font-family: var(--sans);
-    -webkit-font-smoothing: antialiased;
-    line-height: 1.55;
-    font-size: 17px;
-    overflow-x: hidden;
-  }
-
-  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 28px; }
-
-  a { color: inherit; }
-
-  /* ── Mono utility labels ── */
-  .mono {
-    font-family: var(--mono);
-    font-size: 12px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-
-  /* ── Header ── */
-  .top {
-    position: sticky; top: 0; z-index: 20;
-    background: color-mix(in srgb, var(--paper) 88%, transparent);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--line);
-  }
-  .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 66px; }
-  .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; }
-  .brand .mark {
-    width: 26px; height: 26px; flex: none;
-    display: grid; place-items: center;
-    background: var(--pine); border-radius: 5px;
-  }
-  .brand .mark span {
-    width: 10px; height: 10px;
-    border: 2px solid var(--paper); border-right-color: transparent; border-bottom-color: transparent;
-    transform: rotate(45deg); margin: 2px 0 0 -2px;
-  }
-  .brand b { font-weight: 650; letter-spacing: -0.01em; font-size: 16px; }
-  .brand small { font-family: var(--mono); font-size: 10px; letter-spacing: 0.16em; color: var(--muted); display: block; margin-top: -3px; }
-  .nav { display: flex; align-items: center; gap: 26px; }
-  .nav a { font-size: 14.5px; text-decoration: none; color: var(--muted); transition: color .18s; }
-  .nav a:hover { color: var(--ink); }
-  .nav .btn { color: var(--ink); }
-  @media (max-width: 720px) { .nav a:not(.btn) { display: none; } }
-
-  .btn {
-    display: inline-flex; align-items: center; gap: 8px;
-    font-size: 14.5px; font-weight: 550; text-decoration: none;
-    padding: 9px 16px; border-radius: 7px;
-    border: 1px solid var(--pine); background: var(--pine); color: var(--paper);
-    transition: transform .18s, background .18s;
-  }
-  .btn:hover { background: var(--pine-2); transform: translateY(-1px); }
-  .btn.ghost { background: transparent; color: var(--ink); border-color: var(--line-strong); }
-  .btn.ghost:hover { border-color: var(--ink); background: transparent; }
-  .btn .arw { transition: transform .18s; }
-  .btn:hover .arw { transform: translateX(3px); }
-
-  /* ── Hero ── */
-  .hero { position: relative; border-bottom: 1px solid var(--line); }
-  .grid-bg {
-    position: absolute; inset: 0; z-index: 0; pointer-events: none;
-    background-image:
-      linear-gradient(var(--line) 1px, transparent 1px),
-      linear-gradient(90deg, var(--line) 1px, transparent 1px);
-    background-size: 56px 56px;
-    mask-image: radial-gradient(120% 80% at 78% 8%, #000 0%, transparent 70%);
-    opacity: .55;
-  }
-  .hero .wrap { position: relative; z-index: 1; padding: 84px 28px 90px; }
-  .eyebrow { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 26px; }
-  .eyebrow .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ochre); }
-  h1 {
-    font-size: clamp(2.5rem, 6vw, 4.25rem);
-    line-height: 1.02; letter-spacing: -0.028em; font-weight: 680;
-    margin: 0; max-width: 15ch; text-wrap: balance;
-  }
-  h1 em { font-style: normal; color: var(--pine); position: relative; }
-  .lead {
-    margin: 30px 0 0; max-width: 54ch; font-size: 19px; color: #384039;
-  }
-  .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 38px; }
-  .hero-meta {
-    display: flex; flex-wrap: wrap; gap: 28px; margin-top: 64px;
-    padding-top: 22px; border-top: 1px solid var(--line);
-  }
-  .hero-meta div { display: flex; flex-direction: column; gap: 3px; }
-  .hero-meta .k { font-size: 26px; font-weight: 620; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
-
-  /* ── Section frame ── */
-  section { position: relative; }
-  .sec-head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 40px; }
-  .sec-head .idx { font-family: var(--mono); font-size: 12px; color: var(--ochre); letter-spacing: 0.1em; }
-  .sec-head h2 { margin: 0; font-size: clamp(1.6rem, 3.4vw, 2.2rem); letter-spacing: -0.02em; font-weight: 640; }
-  .band { padding: 88px 0; border-bottom: 1px solid var(--line); }
-
-  /* ── Capabilities (spec sheet) ── */
-  .caps { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--paper-2); }
-  @media (max-width: 720px) { .caps { grid-template-columns: 1fr; } }
-  .cap { padding: 30px 30px 34px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-  .cap:nth-child(2n) { border-right: none; }
-  .cap:nth-last-child(-n+2) { border-bottom: none; }
-  @media (max-width: 720px) { .cap { border-right: none; } .cap:nth-last-child(2) { border-bottom: 1px solid var(--line); } }
-  .cap .tag { font-family: var(--mono); font-size: 11px; color: var(--muted); letter-spacing: 0.12em; }
-  .cap h3 { margin: 14px 0 8px; font-size: 20px; font-weight: 620; letter-spacing: -0.01em; }
-  .cap p { margin: 0; color: var(--muted); font-size: 15.5px; }
-
-  /* ── Product showcase ── */
-  .product { display: grid; grid-template-columns: 1.05fr 1fr; gap: 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
-  @media (max-width: 820px) { .product { grid-template-columns: 1fr; } }
-  .product .info { padding: 44px; background: var(--paper-2); }
-  .product .info .kicker { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.14em; color: var(--ochre); text-transform: uppercase; }
-  .product .info h3 { margin: 16px 0 0; font-size: 34px; letter-spacing: -0.02em; font-weight: 680; }
-  .product .info p { color: #3a423b; margin: 16px 0 0; font-size: 16.5px; }
-  .plist { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 11px; }
-  .plist li { display: flex; gap: 11px; font-size: 15px; color: #333b35; }
-  .plist li::before { content: ""; width: 6px; height: 6px; margin-top: 8px; flex: none; background: var(--pine); transform: rotate(45deg); }
-  .product .visual {
-    background: var(--pine); color: var(--paper); position: relative; overflow: hidden;
-    display: flex; flex-direction: column; justify-content: flex-end; min-height: 340px; padding: 36px;
-  }
-  .product .visual .vg {
-    position: absolute; inset: 0;
-    background-image: linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px);
-    background-size: 40px 40px;
-  }
-  .product .visual .chip {
-    position: relative; align-self: flex-start; font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em;
-    border: 1px solid rgba(255,255,255,.22); padding: 6px 11px; border-radius: 20px; margin-bottom: auto;
-  }
-  .product .visual .surl { position: relative; font-family: var(--mono); font-size: 13px; color: rgba(255,255,255,.7); }
-  .product .visual .stit { position: relative; font-size: 30px; font-weight: 680; letter-spacing: -0.02em; margin-top: 6px; }
-  .product .visual .sacc { position: relative; width: 44px; height: 4px; background: var(--ochre); margin-top: 20px; border-radius: 2px; }
-
-  /* ── Approach ── */
-  .principles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-  @media (max-width: 720px) { .principles { grid-template-columns: 1fr; } }
-  .principle { padding-top: 22px; border-top: 2px solid var(--ink); }
-  .principle .n { font-family: var(--mono); font-size: 12px; color: var(--ochre); }
-  .principle h4 { margin: 12px 0 8px; font-size: 19px; font-weight: 620; letter-spacing: -0.01em; }
-  .principle p { margin: 0; color: var(--muted); font-size: 15px; }
-
-  /* ── Contact ── */
-  .contact { background: var(--pine); color: var(--paper); border-radius: 16px; padding: 56px; position: relative; overflow: hidden; }
-  .contact .cg { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px); background-size: 48px 48px; mask-image: radial-gradient(90% 100% at 100% 0, #000, transparent 75%); }
-  .contact .inner { position: relative; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 32px; }
-  .contact h2 { margin: 14px 0 0; font-size: clamp(1.9rem, 4vw, 2.7rem); letter-spacing: -0.025em; font-weight: 680; max-width: 16ch; }
-  .contact .mono { color: rgba(255,255,255,.6); }
-  .contact .email { display: inline-flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 560; text-decoration: none; color: var(--paper); border-bottom: 1px solid rgba(255,255,255,.35); padding-bottom: 3px; transition: border-color .2s; }
-  .contact .email:hover { border-color: var(--ochre); }
-  .contact .side { display: grid; gap: 16px; font-size: 14.5px; }
-  .contact .side .row .mono { display: block; margin-bottom: 2px; }
-  .contact .side .row span:last-child { color: rgba(255,255,255,.92); }
-
-  /* ── Footer ── */
-  footer { padding: 40px 0 54px; }
-  footer .wrap { display: flex; flex-wrap: wrap; gap: 18px 40px; align-items: center; justify-content: space-between; }
-  footer .legal { font-family: var(--mono); font-size: 12px; color: var(--muted); letter-spacing: 0.04em; }
-  footer .legal b { color: var(--ink); font-weight: 600; }
-
-  .ph { border-bottom: 1px dashed var(--ochre); cursor: help; }
-
-  /* ── Motion ── */
-  .rise { opacity: 0; transform: translateY(14px); animation: rise .7s cubic-bezier(.2,.7,.2,1) forwards; }
-  .d1 { animation-delay: .05s; } .d2 { animation-delay: .13s; } .d3 { animation-delay: .21s; } .d4 { animation-delay: .29s; }
-  @keyframes rise { to { opacity: 1; transform: none; } }
-  a:focus-visible, .btn:focus-visible { outline: 2px solid var(--ochre); outline-offset: 3px; border-radius: 4px; }
-  @media (prefers-reduced-motion: reduce) { .rise { animation: none; opacity: 1; transform: none; } .btn:hover, .btn:hover .arw { transform: none; } }
-</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Crect width='26' height='26' rx='5' fill='%233D5AFE'/%3E%3Cpath d='M7 15l6-6 6 6' fill='none' stroke='%23fff' stroke-width='2.4'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="estilos.css">
 </head>
 <body>
-<div class="page">
+<a class="saltar" href="#contenido">Ir al contenido</a>
 
-  <header class="top">
-    <div class="wrap">
-      <a class="brand" href="#top" aria-label="Insidetech SAS — inicio">
-        <span class="mark"><span></span></span>
-        <span><b>Insidetech</b><small>SAS · SOFTWARE</small></span>
-      </a>
-      <nav class="nav">
-        <a href="#hacemos">Qué hacemos</a>
-        <a href="#producto">Producto</a>
-        <a href="#contacto" class="btn">Hablemos</a>
-      </nav>
+<header class="top">
+  <a class="brand" href="#inicio" aria-label="Insidetech SAS, inicio">
+    <svg viewBox="0 0 26 26" width="28" height="28" aria-hidden="true"><rect width="26" height="26" rx="5" fill="#3D5AFE"/><path d="M7 15l6-6 6 6" fill="none" stroke="#fff" stroke-width="2.4"/></svg>
+    <b>Insidetech</b>
+  </a>
+  <nav aria-label="Principal">
+    <a href="#hacemos">Qué hacemos</a>
+    <a href="#movil">Apps móviles</a>
+    <a href="#producto">Producto</a>
+    <a href="#contacto" class="btn chico">Contacto</a>
+  </nav>
+</header>
+
+<main id="contenido">
+
+  <!-- PORTADA: las capas del software, de la infraestructura a la pantalla -->
+  <section class="hero" id="inicio">
+    <div class="hero-luz" aria-hidden="true"></div>
+    <div class="pila-marco" aria-hidden="true">
+      <div class="pila">
+        <div class="capa infra"><span>Infraestructura</span></div>
+        <div class="capa datos">
+          <svg viewBox="0 0 640 360" preserveAspectRatio="none"><g fill="none" stroke="#3D5AFE" stroke-width="1.5"><path d="M0 72H640M0 144H640M0 216H640M0 288H640M128 0V360M320 0V360M480 0V360"/></g><g fill="#3D5AFE"><rect x="16" y="28" width="80" height="16"/><rect x="144" y="28" width="140" height="16"/><rect x="336" y="28" width="90" height="16"/><rect x="496" y="28" width="110" height="16"/></g><g fill="#3D5AFE" opacity=".45"><rect x="16" y="100" width="54" height="12"/><rect x="144" y="100" width="110" height="12"/><rect x="336" y="100" width="70" height="12"/><rect x="496" y="100" width="60" height="12"/><rect x="16" y="172" width="54" height="12"/><rect x="144" y="172" width="84" height="12"/><rect x="336" y="172" width="102" height="12"/><rect x="496" y="172" width="84" height="12"/><rect x="16" y="244" width="54" height="12"/><rect x="144" y="244" width="128" height="12"/><rect x="336" y="244" width="60" height="12"/><rect x="496" y="244" width="72" height="12"/><rect x="16" y="316" width="54" height="12"/><rect x="144" y="316" width="96" height="12"/><rect x="336" y="316" width="88" height="12"/><rect x="496" y="316" width="100" height="12"/></g></svg>
+          <span>Datos</span>
+        </div>
+        <div class="capa red">
+          <svg viewBox="0 0 640 360" preserveAspectRatio="none"><g fill="none" stroke="#22E1D6" stroke-width="2"><path d="M90 80H230V180H320M90 280H230V180M320 180H420V70H550M420 180H550M420 180V290H550"/></g><g fill="#07090F" stroke="#22E1D6" stroke-width="2"><rect x="62" y="56" width="56" height="48" rx="6"/><rect x="62" y="256" width="56" height="48" rx="6"/><rect x="280" y="146" width="80" height="68" rx="8"/><rect x="522" y="46" width="56" height="48" rx="6"/><rect x="522" y="156" width="56" height="48" rx="6"/><rect x="522" y="266" width="56" height="48" rx="6"/></g></svg>
+          <span>Integraciones</span>
+        </div>
+        <div class="capa pantalla"><img src="img/ventas.jpg" srcset="img/ventas-s.jpg 960w, img/ventas.jpg 1920w" sizes="(max-width: 860px) 90vw, 60vw" width="1920" height="1080" alt=""></div>
+      </div>
     </div>
-  </header>
-
-  <main id="top">
-
-    <!-- HERO -->
-    <section class="hero">
-      <div class="grid-bg"></div>
-      <div class="wrap">
-        <span class="eyebrow mono rise"><span class="dot"></span> Software studio — Montevideo, Uruguay</span>
-        <h1 class="rise d1">Construimos el software que los negocios usan <em>todos los días.</em></h1>
-        <p class="lead rise d2">Insidetech es una empresa de software uruguaya. Diseñamos, desarrollamos y operamos productos digitales de punta a punta — desde la infraestructura hasta la última pantalla.</p>
-        <div class="hero-cta rise d3">
-          <a href="#producto" class="btn">Conocé SoyTienda <span class="arw">→</span></a>
-          <a href="#contacto" class="btn ghost">Contactanos</a>
-        </div>
-        <div class="hero-meta rise d4">
-          <div><span class="k">SaaS</span><span class="mono">Nuestra especialidad</span></div>
-          <div><span class="k">SoyTienda</span><span class="mono">Producto propio</span></div>
-          <div><span class="k">UY · LATAM</span><span class="mono">Dónde operamos</span></div>
-        </div>
+    <div class="hero-texto">
+      <h1>Construimos el software que las empresas usan <em>todos los días.</em></h1>
+      <div class="acciones">
+        <a href="#producto" class="btn">Conocer SoyTienda</a>
+        <a href="#contacto" class="btn borde">Contacto</a>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- QUÉ HACEMOS -->
-    <section id="hacemos" class="band">
-      <div class="wrap">
-        <div class="sec-head">
-          <span class="idx">01</span>
-          <h2>Qué hacemos</h2>
-        </div>
-        <div class="caps">
-          <div class="cap">
-            <span class="tag">PRODUCTO</span>
-            <h3>Software a medida</h3>
-            <p>Del prototipo al producto en producción: aplicaciones web, APIs y paneles de gestión pensados para el negocio, no para la demo.</p>
-          </div>
-          <div class="cap">
-            <span class="tag">ARQUITECTURA</span>
-            <h3>Plataformas SaaS multi-tienda</h3>
-            <p>Infraestructura multi-tenant que escala a miles de clientes sobre una sola base, con aislamiento y datos por cliente.</p>
-          </div>
-          <div class="cap">
-            <span class="tag">INTEGRACIONES</span>
-            <h3>Pagos, mensajería y logística</h3>
-            <p>Conectamos lo que el negocio necesita: Mercado Pago, dLocal, WhatsApp, Instagram, envíos y facturación.</p>
-          </div>
-          <div class="cap">
-            <span class="tag">OPERACIÓN</span>
-            <h3>Lo mantenemos andando</h3>
-            <p>No solo lo construimos: lo desplegamos, lo monitoreamos y lo hacemos crecer. Producto vivo, no entrega y chau.</p>
-          </div>
-        </div>
+  <!-- MARCA: las pantallas se ven a través de las letras -->
+  <section class="marca" aria-label="Insidetech">
+    <div class="marca-fija">
+      <div class="collage" aria-hidden="true">
+        <img src="img/mql-cel.jpg" alt=""><img src="img/auxikit-cel.jpg" alt=""><img src="img/vero-cel.jpg" alt=""><img src="img/mona-cel.jpg" alt="">
       </div>
-    </section>
+      <div class="luz" aria-hidden="true"></div>
+      <svg class="recorte" aria-hidden="true"><defs><mask id="letras" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%"><rect width="100%" height="100%" fill="#fff"/><path id="palabra" fill="#000"/></mask></defs><rect width="100%" height="100%" fill="#07090F" mask="url(#letras)"/></svg>
+      <div class="velo" aria-hidden="true"></div>
+    </div>
+  </section>
 
-    <!-- PRODUCTO -->
-    <section id="producto" class="band">
-      <div class="wrap">
-        <div class="sec-head">
-          <span class="idx">02</span>
-          <h2>Nuestro producto insignia</h2>
-        </div>
-        <div class="product">
-          <div class="info">
-            <span class="kicker">Producto propio · en producción</span>
-            <h3>SoyTienda</h3>
-            <p>La plataforma que le da a cada comercio su tienda online, su panel de gestión y sus medios de pago locales — sin escribir una línea de código.</p>
-            <ul class="plist">
-              <li>Tienda online y panel de administración por comercio</li>
-              <li>Cobros con Mercado Pago y dLocal, a la cuenta de cada comercio</li>
-              <li>Bandeja unificada de WhatsApp e Instagram</li>
-              <li>Stock, caja, envíos y reportes en un solo lugar</li>
-            </ul>
-            <div style="margin-top:30px">
-              <a href="https://www.soytienda.uy" target="_blank" rel="noopener" class="btn">Visitar soytienda.uy <span class="arw">↗</span></a>
-            </div>
-          </div>
-          <div class="visual">
-            <div class="vg"></div>
-            <span class="chip">PLATAFORMA · MULTI-TIENDA</span>
-            <div>
-              <div class="surl">soytienda.uy</div>
-              <div class="stit">Tu tienda online,<br>simple y a tu manera.</div>
-              <div class="sacc"></div>
-            </div>
-          </div>
-        </div>
+  <!-- QUIÉNES SOMOS -->
+  <section class="claro quienes">
+    <p class="grande" data-palabras>Insidetech es una empresa uruguaya de software. Diseñamos, desarrollamos y operamos plataformas web y aplicaciones móviles nativas, desde la infraestructura hasta la interfaz.</p>
+    <dl class="datos-emp">
+      <div data-sube><dt>Especialidad</dt><dd>SaaS y apps nativas</dd></div>
+      <div data-sube><dt>Producto propio</dt><dd>SoyTienda</dd></div>
+      <div data-sube><dt>Alcance</dt><dd>Uruguay y LATAM</dd></div>
+    </dl>
+  </section>
+
+  <!-- QUÉ HACEMOS -->
+  <section class="hacemos" id="hacemos">
+    <h2 data-sube>Qué hacemos</h2>
+    <ul class="filas">
+      <li class="fila">
+        <h3>Software a medida</h3>
+        <img class="fondo" src="img/reportes-s.jpg" width="960" height="600" alt="">
+        <p>Aplicaciones web, APIs y sistemas de gestión diseñados a partir de los procesos de cada empresa, desde el prototipo hasta la puesta en producción.</p>
+      </li>
+      <li class="fila">
+        <h3>Aplicaciones móviles nativas</h3>
+        <img class="fondo" src="img/app-iphone.jpg" width="506" height="1100" alt="">
+        <p>Desarrollo para iPhone en Swift y para Android en Kotlin, con el rendimiento y la experiencia propios de cada plataforma.</p>
+      </li>
+      <li class="fila">
+        <h3>Plataformas SaaS</h3>
+        <img class="fondo" src="img/auxikit.jpg" width="1400" height="875" alt="">
+        <p>Arquitectura multi-tenant con datos aislados por cliente, preparada para crecer sobre una misma infraestructura.</p>
+      </li>
+      <li class="fila">
+        <h3>Integraciones</h3>
+        <img class="fondo" src="img/pedido-s.jpg" width="960" height="600" alt="">
+        <p>Conexión con medios de pago, mensajería, logística y facturación: Mercado Pago, dLocal, WhatsApp e Instagram, entre otros.</p>
+      </li>
+      <li class="fila">
+        <h3>Operación y evolución</h3>
+        <img class="fondo" src="img/ventas-s.jpg" width="960" height="600" alt="">
+        <p>Despliegue, monitoreo y mejora continua de cada plataforma una vez en producción.</p>
+      </li>
+    </ul>
+  </section>
+
+  <!-- APLICACIONES MÓVILES -->
+  <section class="movil" id="movil">
+    <div class="movil-texto">
+      <h2 data-sube>Aplicaciones nativas para iPhone y Android</h2>
+      <p data-sube>Desarrollamos cada aplicación en el lenguaje de su plataforma. El resultado es una experiencia fluida, integrada con el dispositivo y conectada a los sistemas de la empresa.</p>
+      <dl>
+        <div data-sube><dt>iPhone</dt><dd>Swift y SwiftUI</dd></div>
+        <div data-sube><dt>Android</dt><dd>Kotlin</dd></div>
+      </dl>
+    </div>
+    <div class="telefonos">
+      <figure class="tel iphone"><img src="img/app-iphone.jpg" width="506" height="1100" alt="Aplicación de SoyTienda en iPhone, pantalla de inicio con datos de ejemplo"></figure>
+      <figure class="tel android"><img src="img/app-android.jpg" width="508" height="1100" alt="Aplicación de SoyTienda en Android, agenda con datos de ejemplo"></figure>
+    </div>
+  </section>
+
+  <!-- PRODUCTO -->
+  <section class="claro producto" id="producto">
+    <div class="prod-cab">
+      <h2 data-sube>SoyTienda</h2>
+      <p data-sube>Nuestra plataforma de comercio electrónico. Integra tienda online, gestión del negocio y medios de pago locales en un único sistema.</p>
+    </div>
+    <div class="expande">
+      <div class="expande-fija">
+        <div class="ventana"><img src="img/ventas.jpg" srcset="img/ventas-s.jpg 960w, img/ventas.jpg 1920w" sizes="100vw" width="1920" height="1080" alt="Panel de SoyTienda con la lista de ventas de una tienda de ejemplo"></div>
       </div>
-    </section>
+    </div>
+    <div class="prod-det">
+      <ul class="lista">
+        <li data-sube>Tienda online y panel de administración por comercio</li>
+        <li data-sube>Cobros con Mercado Pago y dLocal, acreditados en la cuenta de cada comercio</li>
+        <li data-sube>Bandeja unificada de WhatsApp e Instagram</li>
+        <li data-sube>Gestión centralizada de stock, caja, envíos y reportes</li>
+      </ul>
+      <a href="https://www.soytienda.uy" target="_blank" rel="noopener" class="btn">Visitar soytienda.uy</a>
+    </div>
+    <div class="tiendas">
+      <h3 data-sube>Empresas que operan con SoyTienda</h3>
+      <ul>
+        <li data-sube><a href="https://miraquelindouruguay.soytienda.uy" target="_blank" rel="noopener">
+          <span class="foto"><img src="img/mql.jpg" width="1400" height="875" alt="Portada de la tienda online de Mirá Que Lindo"></span>
+          <b>Mirá Que Lindo</b><span>Sorpresitas y souvenirs personalizados</span></a></li>
+        <li data-sube><a href="https://auxikit.com.uy" target="_blank" rel="noopener">
+          <span class="foto"><img src="img/auxikit.jpg" width="1400" height="875" alt="Portada de la tienda online de AuxiKIT"></span>
+          <b>AuxiKIT</b><span>Kits de rueda auxiliar para autos</span></a></li>
+        <li data-sube><a href="https://veronicaolivari.soytienda.uy" target="_blank" rel="noopener">
+          <span class="foto"><img src="img/vero.jpg" width="1400" height="875" alt="Portada de la tienda online de Vero Olivari"></span>
+          <b>Vero Olivari</b><span>Catering y viandas</span></a></li>
+        <li data-sube><a href="https://monabeauty.soytienda.uy" target="_blank" rel="noopener">
+          <span class="foto"><img src="img/mona.jpg" width="1400" height="875" alt="Portada de la tienda online de Mona Beauty"></span>
+          <b>Mona Beauty</b><span>Estética, con turnos online</span></a></li>
+      </ul>
+    </div>
+  </section>
 
-    <!-- ENFOQUE -->
-    <section class="band">
-      <div class="wrap">
-        <div class="sec-head">
-          <span class="idx">03</span>
-          <h2>Cómo trabajamos</h2>
-        </div>
-        <div class="principles">
-          <div class="principle">
-            <span class="n">A</span>
-            <h4>Cerca del negocio</h4>
-            <p>Entendemos primero cómo gana plata el cliente. La tecnología viene después, al servicio de eso.</p>
-          </div>
-          <div class="principle">
-            <span class="n">B</span>
-            <h4>Ingeniería con criterio</h4>
-            <p>Código simple que aguanta producción. Elegimos lo aburrido y probado antes que lo llamativo.</p>
-          </div>
-          <div class="principle">
-            <span class="n">C</span>
-            <h4>Dueños del resultado</h4>
-            <p>Nos importa que funcione en la vida real, no que se vea bien en una presentación.</p>
-          </div>
-        </div>
-      </div>
-    </section>
+  <!-- CÓMO TRABAJAMOS -->
+  <section class="trabajo">
+    <h2 data-sube>Cómo trabajamos</h2>
+    <div class="principios">
+      <div data-sube><h3>Conocimiento del negocio</h3><p>Cada proyecto comienza por comprender el modelo de negocio y los objetivos del cliente. La tecnología se define en función de ellos.</p></div>
+      <div data-sube><h3>Ingeniería sólida</h3><p>Priorizamos tecnologías probadas y código claro, con foco en la estabilidad y el mantenimiento a largo plazo.</p></div>
+      <div data-sube><h3>Compromiso con el resultado</h3><p>Nuestra responsabilidad incluye la puesta en producción y el desempeño de la solución en el uso diario.</p></div>
+    </div>
+  </section>
 
-    <!-- CONTACTO -->
-    <section id="contacto" style="padding:70px 0 0">
-      <div class="wrap">
-        <div class="contact">
-          <div class="cg"></div>
-          <div class="inner">
-            <div>
-              <span class="mono">04 — Contacto</span>
-              <h2>Contanos qué estás construyendo.</h2>
-              <div style="margin-top:26px">
-                <a class="email" href="mailto:hola@insidetechsas.com">hola@insidetechsas.com <span aria-hidden="true">→</span></a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+  <!-- CONTACTO -->
+  <section class="contacto" id="contacto">
+    <h2 data-sube>Conversemos sobre su próximo proyecto.</h2>
+    <a class="correo" href="mailto:hola@insidetechsas.com" data-sube>hola@insidetechsas.com</a>
+  </section>
+</main>
 
-    <footer>
-      <div class="wrap">
-        <span class="legal"><b>Insidetech SAS</b> · Montevideo, Uruguay</span>
-        <span class="legal">© 2026</span>
-      </div>
-    </footer>
+<footer><span>Insidetech SAS, Montevideo, Uruguay</span><span>© 2026</span></footer>
 
-  </main>
-</div>
+<script src="js/gsap.min.js" defer></script>
+<script src="js/ScrollTrigger.min.js" defer></script>
+<script src="js/lenis.min.js" defer></script>
+<script src="js/palabra.js" defer></script>
+<script src="js/pagina.js" defer></script>
 </body>
 </html>
