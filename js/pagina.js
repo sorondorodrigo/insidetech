@@ -51,14 +51,21 @@
     previo = y;
   }, { passive: true });
 
-  /* ── Consulta: arma el mensaje de WhatsApp o el correo; no hay servidor detrás ── */
-  $('.consulta').addEventListener('submit', e => {
+  /* ── Consulta: la manda /api/consulta ── */
+  const consulta = $('.consulta'), estado = $('.estado'), enviar = $('.consulta .btn');
+  consulta.addEventListener('submit', async e => {
     e.preventDefault();
-    const v = Object.fromEntries(new FormData(e.target));
-    const asunto = 'Consulta de ' + (v.empresa.trim() || v.nombre.trim());
-    const cuerpo = `${v.mensaje.trim()}\n\n${v.nombre.trim()}${v.empresa.trim() ? '\n' + v.empresa.trim() : ''}`;
-    if (e.submitter?.value !== 'correo') { open(`https://wa.me/59893795030?text=${encodeURIComponent(cuerpo)}`, '_blank', 'noopener'); return; }
-    location.href = `mailto:hola@insidetechsas.com?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo.replace(/\n/g, '\r\n'))}`;
+    enviar.disabled = true; enviar.textContent = 'Enviando…'; estado.textContent = '';
+    try {
+      const r = await fetch(consulta.action, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.fromEntries(new FormData(consulta))) });
+      if (!r.ok) throw r.status;
+      consulta.reset();
+      estado.textContent = 'Consulta enviada. Nos pondremos en contacto a la brevedad.';
+    } catch (err) {
+      estado.textContent = err === 400 ? 'Revise los datos ingresados, en especial el correo.'
+        : 'No fue posible enviar la consulta. Puede escribirnos por WhatsApp o por correo.';
+    }
+    enviar.disabled = false; enviar.textContent = 'Enviar consulta';
   });
 
   if (quieto || !window.gsap || !window.ScrollTrigger) return;

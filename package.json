@@ -1,0 +1,11 @@
+{
+  "name": "insidetech-web",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "nodemailer": "^11.1.0"
+  }
+}

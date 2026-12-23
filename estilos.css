@@ -151,12 +151,11 @@ h1 em { font-style: normal; color: var(--cian); }
 .consulta { display: grid; gap: 20px; align-content: start; }
 .consulta label { display: grid; gap: 8px; font-weight: 600; font-size: 16px; }
 .consulta input, .consulta textarea { width: 100%; font: 400 17px/1.5 Sora, system-ui, sans-serif; color: var(--tinta); background: #fff; border: 0; border-radius: 8px; padding: 14px 16px; resize: vertical; }
-.envios { display: flex; flex-wrap: wrap; gap: 12px; }
-.consulta .btn { background: var(--noche); border-color: var(--noche); font-family: inherit; cursor: pointer; }
+.consulta .trampa { position: absolute; left: -9999px; width: 1px; }
+.consulta .btn { justify-self: start; background: var(--noche); border-color: var(--noche); font-family: inherit; cursor: pointer; }
 .consulta .btn:hover { background: var(--noche-2); color: #fff; }
-.consulta .btn.borde { background: transparent; border-color: #fff; }
-.consulta .btn.borde:hover { background: #fff; color: var(--azul); }
-.consulta p { font-size: 15px; }
+.consulta .btn:disabled { opacity: .6; cursor: default; }
+.estado { min-height: 1.6em; font-weight: 600; }
 .correo { display: inline-block; line-height: 1.4; font-size: clamp(1.25rem, 2.1vw, 2rem); font-weight: 600; letter-spacing: -.03em; text-decoration: none; }
 .correo b { font-weight: inherit; text-decoration: underline 2px; text-underline-offset: .2em; }
 .vias { display: grid; gap: 26px; justify-items: start; }

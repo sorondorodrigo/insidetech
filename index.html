@@ -24,7 +24,7 @@
   </a>
   <nav aria-label="Principal">
     <a href="#servicios">Servicios</a>
-    <a href="#trabajos">Trabajos</a>
+    <a href="#producto">Producto</a>
     <a href="#proceso">Proceso</a>
     <a href="#contacto" class="btn chico">Contacto</a>
   </nav>
@@ -129,9 +129,9 @@
     </div>
   </section>
 
-  <!-- TRABAJOS -->
-  <section class="claro trabajos" id="trabajos">
-    <h2 data-sube>Trabajos realizados</h2>
+  <!-- PRODUCTO -->
+  <section class="claro trabajos" id="producto">
+    <h2 data-sube>Nuestro producto estrella</h2>
     <article class="caso">
       <div class="caso-img" data-sube><img src="img/ventas.jpg" srcset="img/ventas-s.jpg 960w, img/ventas.jpg 1920w" sizes="(max-width: 860px) 100vw, 58vw" width="1920" height="1080" alt="Panel de gestión de SoyTienda con datos de ejemplo"></div>
       <div class="caso-txt">
@@ -185,15 +185,14 @@
         <a class="correo" href="mailto:hola@insidetechsas.com"><span>Correo</span><b>hola@insidetechsas.com</b></a>
       </div>
     </div>
-    <form class="consulta" data-sube>
-      <label>Nombre<input name="nombre" autocomplete="name" required></label>
-      <label>Empresa<input name="empresa" autocomplete="organization"></label>
-      <label>¿Qué necesita resolver?<textarea name="mensaje" rows="5" required></textarea></label>
-      <div class="envios">
-        <button class="btn" value="whatsapp">Enviar por WhatsApp</button>
-        <button class="btn borde" value="correo">Enviar por correo</button>
-      </div>
-      <p>Se abrirá WhatsApp o su programa de correo con el mensaje listo para enviar.</p>
+    <form class="consulta" action="/api/consulta" method="post" data-sube>
+      <label>Nombre<input name="nombre" autocomplete="name" maxlength="100" required></label>
+      <label>Correo<input name="correo" type="email" autocomplete="email" maxlength="200" required></label>
+      <label>Empresa<input name="empresa" autocomplete="organization" maxlength="120"></label>
+      <label>¿Qué necesita resolver?<textarea name="mensaje" rows="5" maxlength="5000" required></textarea></label>
+      <input class="trampa" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn">Enviar consulta</button>
+      <p class="estado" role="status"></p>
     </form>
   </section>
 </main>
