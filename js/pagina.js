@@ -51,6 +51,16 @@
     previo = y;
   }, { passive: true });
 
+  /* ── Consulta: arma el mensaje de WhatsApp o el correo; no hay servidor detrás ── */
+  $('.consulta').addEventListener('submit', e => {
+    e.preventDefault();
+    const v = Object.fromEntries(new FormData(e.target));
+    const asunto = 'Consulta de ' + (v.empresa.trim() || v.nombre.trim());
+    const cuerpo = `${v.mensaje.trim()}\n\n${v.nombre.trim()}${v.empresa.trim() ? '\n' + v.empresa.trim() : ''}`;
+    if (e.submitter?.value !== 'correo') { open(`https://wa.me/59893795030?text=${encodeURIComponent(cuerpo)}`, '_blank', 'noopener'); return; }
+    location.href = `mailto:hola@insidetechsas.com?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo.replace(/\n/g, '\r\n'))}`;
+  });
+
   if (quieto || !window.gsap || !window.ScrollTrigger) return;
 
   /* ── Movimiento ── */
@@ -100,13 +110,8 @@
   [['.iphone', 90, -30], ['.android', 220, -70]].forEach(([s, de, a]) => gsap.fromTo(s, { y: angosto.matches ? de / 2 : de }, { y: angosto.matches ? a / 2 : a, ease: 'none',
     scrollTrigger: { trigger: '.telefonos', start: 'top bottom', end: 'bottom top', scrub: true } }));
 
-  // SoyTienda crece hasta ocupar la pantalla
-  gsap.matchMedia().add('(min-width: 861px)', () => {
-    gsap.fromTo('.ventana', { clipPath: 'inset(6% 18% 6% 18% round 18px)' }, { clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'none',
-      scrollTrigger: { trigger: '.expande', start: 'top 60%', end: 'bottom 130%', scrub: true } });
-    gsap.fromTo('.ventana img', { scale: 1.12 }, { scale: 1, ease: 'none',
-      scrollTrigger: { trigger: '.expande', start: 'top 60%', end: 'bottom 130%', scrub: true } });
-  });
+  // Proceso: la línea avanza de etapa en etapa
+  gsap.fromTo('.etapas', { '--p': 0 }, { '--p': 1, ease: 'none', scrollTrigger: { trigger: '.etapas', start: 'top 80%', end: 'bottom 60%', scrub: true } });
 
   // Apariciones suaves
   $$('[data-sube]').forEach(el => gsap.from(el, { y: 44, opacity: 0, duration: 1.1, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%', once: true } }));
